@@ -1,0 +1,92 @@
+{
+  "name": "i18n-sidecar",
+  "version": "0.1.0",
+  "description": "Lets a web app be shown in a language it does not ship: the app takes language packs left for it by a browser extension, and a command builds those extensions",
+  "keywords": [
+    "i18n",
+    "l10n",
+    "sidecar",
+    "language-pack",
+    "browser-extension",
+    "i18next",
+    "vue-i18n",
+    "react",
+    "vue"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ALwith-ai/i18n-sidecar.git"
+  },
+  "homepage": "https://github.com/ALwith-ai/i18n-sidecar#readme",
+  "bugs": "https://github.com/ALwith-ai/i18n-sidecar/issues",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/core.js",
+  "types": "./dist/core.d.ts",
+  "typesVersions": {
+    "*": {
+      "i18next": [
+        "./dist/i18next.d.ts"
+      ],
+      "vue-i18n": [
+        "./dist/vue-i18n.d.ts"
+      ]
+    }
+  },
+  "bin": {
+    "i18n-sidecar": "dist/cli/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js",
+      "default": "./dist/core.js"
+    },
+    "./i18next": {
+      "types": "./dist/i18next.d.ts",
+      "import": "./dist/i18next.js",
+      "default": "./dist/i18next.js"
+    },
+    "./vue-i18n": {
+      "types": "./dist/vue-i18n.d.ts",
+      "import": "./dist/vue-i18n.js",
+      "default": "./dist/vue-i18n.js"
+    }
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check .",
+    "test": "vitest run",
+    "prepublishOnly": "npm run fmt:check && npm run check && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "i18next": ">=23",
+    "vue-i18n": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "i18next": {
+      "optional": true
+    },
+    "vue-i18n": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "i18next": "^27.2.11",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.0",
+    "vue-i18n": "^11.0.0"
+  }
+}
