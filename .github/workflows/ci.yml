@@ -15,3 +15,9 @@ jobs:
       - run: bun run test
       - run: bun run build
       - run: node dist/cli/main.js --help
+      # The command has to run where only this package is installed: a repository of translations
+      # has neither i18next nor vue-i18n.
+      - run: |
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP" && npm init -y && npm install ./i18n-sidecar-*.tgz
+          npx i18n-sidecar --help

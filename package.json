@@ -1,6 +1,6 @@
 {
   "name": "i18n-sidecar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lets a web app be shown in a language it does not ship: the app takes language packs left for it by a browser extension, and a command builds those extensions",
   "keywords": [
     "i18n",
