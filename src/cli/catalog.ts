@@ -1,7 +1,7 @@
 import { readdir, readFile, rm, stat, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 
-import { canonical, NAME_LENGTH, type Messages, type Syntax } from "../core.js"
+import { canonical, type Messages, NAME_LENGTH, type Syntax } from "../core.js"
 import { syntax as i18next } from "../i18next-syntax.js"
 import { syntax as vueI18n } from "../vue-i18n.js"
 

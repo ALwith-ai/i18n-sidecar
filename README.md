@@ -54,6 +54,7 @@ locally says which app it is, so the name is what tells them apart.
 
 ```ts
 import { addLanguagePacks } from "i18n-sidecar/i18next"
+
 import id from "./locales/id.json"
 
 await i18n.use(initReactI18next).init({ resources: { id: { translation: id } }, lng: "id", fallbackLng: "id" })
@@ -70,6 +71,7 @@ An app with several namespaces is translated by a pack with each namespace under
 
 ```ts
 import { addLanguagePacks } from "i18n-sidecar/vue-i18n"
+
 import id from "./locales/id.json"
 
 const i18n = createI18n({ legacy: false, locale: "id", fallbackLocale: "id", messages: { id } })

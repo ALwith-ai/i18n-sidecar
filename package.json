@@ -62,11 +62,8 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
-    "check": "tsc -p tsconfig.json --noEmit",
-    "fmt": "prettier --write .",
-    "fmt:check": "prettier --check .",
     "test": "vitest run",
-    "prepublishOnly": "npm run fmt:check && npm run check && npm run test && npm run build"
+    "prepublishOnly": "bun fmt --check && bun check && npm run test && npm run build"
   },
   "peerDependencies": {
     "i18next": ">=23",
@@ -83,7 +80,6 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "i18next": "^27.2.11",
-    "prettier": "^3.6.0",
     "typescript": "^5.9.0",
     "vitest": "^5.1.2",
     "vue": "^3.5.0",

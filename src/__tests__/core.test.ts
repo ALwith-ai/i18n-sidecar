@@ -1,4 +1,4 @@
-import { type Messages, MESSAGE_LENGTH, QUEUE, readLanguagePacks, type Syntax, tags } from "../core"
+import { MESSAGE_LENGTH, type Messages, QUEUE, readLanguagePacks, type Syntax, tags } from "../core"
 
 /** A syntax of the simplest kind: `%name` puts a value in, and plural forms are keys. */
 const syntax: Syntax = {
